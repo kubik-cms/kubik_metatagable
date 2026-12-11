@@ -3,6 +3,10 @@
 ### Added
 
 - `Kubik::ContentResourceAdminSupport` / `ContentResourceAdminShow` with injectable preview HTML renderer.
+
+### Changed
+
+- Index status column: `kubik-reporting-summary--index` no longer wraps; publishing traffic light renders at correct size (indicator `inline-block`).
 - Request-level cache for `Kubik::Reporting::RenderedDocument`.
 
 ## [0.5.1] - 2026-11-06

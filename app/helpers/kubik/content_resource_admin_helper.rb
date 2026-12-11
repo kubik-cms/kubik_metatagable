@@ -38,18 +38,24 @@ module Kubik
     def kubik_content_resource_published_index_status(resource)
       return nil unless kubik_content_resource_publishable?(resource)
 
-      column = resource.class.kubik_publishable_opts[:column]
-      published_at = resource.read_attribute(column)
+      opts = resource.class.kubik_publishable_opts
+      column = opts[:column]
+      column_type = opts[:column_type]
+      publish_value = resource.read_attribute(column)
+      boolean_publish = column_type == :boolean
 
       if resource.published?
-        {
-          status: :green,
-          tooltip: "Published #{I18n.l(published_at, format: :long)}"
-        }
-      elsif published_at.present? && published_at > Time.current
+        tooltip =
+          if boolean_publish
+            "Published"
+          else
+            "Published #{I18n.l(publish_value, format: :long)}"
+          end
+        { status: :green, tooltip: tooltip }
+      elsif !boolean_publish && publish_value.present? && publish_value > Time.current
         {
           status: :amber,
-          tooltip: "Scheduled for #{I18n.l(published_at, format: :long)}"
+          tooltip: "Scheduled for #{I18n.l(publish_value, format: :long)}"
         }
       else
         {
@@ -128,13 +134,22 @@ module Kubik
     def kubik_content_resource_publishing_detail_text(resource)
       return nil unless kubik_content_resource_publishable?(resource)
 
-      column = resource.class.kubik_publishable_opts[:column]
-      published_at = resource.read_attribute(column)
+      opts = resource.class.kubik_publishable_opts
+      column = opts[:column]
+      column_type = opts[:column_type]
+      publish_value = resource.read_attribute(column)
+      boolean_publish = column_type == :boolean
 
       if resource.published?
-        "Live on the public site — published #{I18n.l(published_at, format: :long)}."
-      elsif published_at.present? && published_at > Time.current
-        "Scheduled — will go live #{I18n.l(published_at, format: :long)}."
+        if boolean_publish
+          "Live on the public site."
+        else
+          "Live on the public site — published #{I18n.l(publish_value, format: :long)}."
+        end
+      elsif !boolean_publish && publish_value.present? && publish_value > Time.current
+        "Scheduled — will go live #{I18n.l(publish_value, format: :long)}."
+      elsif boolean_publish
+        "Not visible on the public site until you mark it as published."
       else
         "Not visible on the public site until you set a publish date."
       end

@@ -31,6 +31,23 @@
     flex-wrap: nowrap;
     gap: 0.35rem;
   }
+
+  // Index tables: traffic-light row (no labels); must stay on one line.
+  &--index {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.5rem;
+
+    .kubik-reporting-summary__item {
+      flex: 0 0 auto;
+    }
+
+    .kubik-reporting-summary__status {
+      display: inline-flex;
+      align-items: center;
+      line-height: 1;
+    }
+  }
 }
 
 .kubik-reporting-summary__detail-row {
@@ -85,10 +102,12 @@
 }
 
 .kubik-reporting-indicator {
+  display: inline-block;
   width: 0.75rem;
   height: 0.75rem;
   border-radius: 50%;
   flex-shrink: 0;
+  vertical-align: middle;
   background: var(--kubik-interface-color-grey-400, #9ca3af);
 }
 
@@ -262,6 +281,14 @@
   height: auto;
   border-radius: 4px;
   border: 1px solid var(--kubik-interface-color-grey-200, #e5e7eb);
+}
+
+.active_admin .index_as_table {
+  th.col-status,
+  td.col-status {
+    white-space: nowrap;
+    vertical-align: middle;
+  }
 }
 
 .active_admin .kubik-metatagable-social-previews {
