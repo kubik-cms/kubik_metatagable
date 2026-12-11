@@ -14,12 +14,16 @@ module Kubik
       attr_accessor :content_checks_classes
       attr_accessor :content_checks_default_host
       attr_accessor :content_checks_enqueue_in_test
+      attr_accessor :content_checks_checker_version
+      attr_accessor :content_checks_internal_route_probe
 
       def initialize
         @content_checks_report_model = "Kubik::ContentChecksReport"
         @content_checks_legacy_report_column = nil
         @content_checks_classes = []
         @content_checks_enqueue_in_test = false
+        @content_checks_checker_version = 2
+        @content_checks_internal_route_probe = true
         @canonical_path_resolvers = {}
         # When set, forces this derivative for all platforms (overrides social crop defaults).
         @social_image_derivative = nil

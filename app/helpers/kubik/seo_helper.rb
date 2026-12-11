@@ -28,23 +28,14 @@ module Kubik
     end
 
     def kubik_canonical_href
-      meta_tag = kubik_current_meta_tag
-      override = if meta_tag&.has_attribute?(:canonical_url_override)
-        meta_tag.canonical_url_override.presence
-      end
-      return override if override
-
-      method_name = KubikMetatagable.configuration.canonical_url_method
-      if method_name.present? && respond_to?(method_name)
-        return public_send(method_name)
-      end
-
       record = @kubik_metatagable
       return nil unless record
 
-      routes = Rails.application.routes.url_helpers
-      path = KubikMetatagable.configuration.canonical_path_for(record, routes)
-      "#{request.base_url.chomp('/')}" + path
+      Kubik::CanonicalUrl.for_record(
+        record,
+        base_url: request.base_url,
+        view_context: self
+      )
     end
 
     private

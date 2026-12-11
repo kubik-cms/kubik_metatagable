@@ -25,7 +25,7 @@ module Kubik
           og_description: resolved[:og_description],
           og_type: resolved[:og_type],
           og_image: resolved[:og_image],
-          og_url: request.original_url,
+          og_url: resolved[:og_url],
           twitter_title: resolved[:twitter_title],
           twitter_description: resolved[:twitter_description],
           twitter_image: resolved[:twitter_image],

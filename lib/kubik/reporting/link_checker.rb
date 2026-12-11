@@ -62,7 +62,16 @@ module Kubik
       def reachable?(uri)
         return false if uri.host.blank?
 
+        if use_internal_route_probe?
+          return InternalLinkProbe.reachable?(uri)
+        end
+
         cache_fetch(uri) { head_request(uri) }
+      end
+
+      def use_internal_route_probe?
+        KubikMetatagable.configuration.content_checks_internal_route_probe &&
+          InternalLinkProbe.usable?
       end
 
       def cache_fetch(uri, &block)

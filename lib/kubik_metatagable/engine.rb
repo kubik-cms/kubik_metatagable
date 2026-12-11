@@ -21,6 +21,7 @@ module KubikMetatagable
 
       app.config.assets.precompile += %w[
         kubik_metatagable/share_controller.js
+        kubik_metatagable/canonical_turbo_sync.js
       ]
     end
 

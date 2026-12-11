@@ -31,7 +31,8 @@ module Kubik
       def resolve_host(host)
         configured = KubikMetatagable.configuration.content_checks_default_host
         configured = configured.call if configured.respond_to?(:call)
-        host.presence || configured.presence || ENV.fetch("KUBIK_CONTENT_CHECKS_HOST", "http://localhost:3000")
+        raw = host.presence || configured.presence || ENV.fetch("KUBIK_CONTENT_CHECKS_HOST", "http://localhost:3000")
+        ContentChecksHost.normalize(raw)
       end
 
       def sync_html_only(record, checks)

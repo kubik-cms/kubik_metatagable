@@ -1,6 +1,7 @@
 <title><%= kubik_page_title %></title>
-<% if (canonical_href = kubik_meta_data(:og_url).presence || kubik_canonical_href).present? %>
-<link rel="canonical" href="<%= canonical_href %>">
+<% canonical_href = kubik_canonical_href %>
+<% if canonical_href.present? %>
+<link rel="canonical" href="<%= canonical_href %>" id="page-canonical-link">
 <% end %>
 <% if (robots_content = kubik_robots_meta_content).present? %>
 <meta name="robots" content="<%= robots_content %>">
@@ -10,7 +11,7 @@
 <meta content='<%= kubik_meta_data(:site_title) %>' property='og:site_name'>
 <meta content='<%= kubik_meta_data(:og_title) %>' property='og:title'>
 <meta content='<%= kubik_meta_data(:og_description) %>' property='og:description'>
-<meta content='<%= kubik_meta_data(:og_url) %>' property='og:url'>
+<meta content='<%= canonical_href.presence || kubik_meta_data(:og_url) %>' property='og:url'>
 <meta content='<%= kubik_meta_data(:og_image) %>' property='og:image'>
 <meta content='<%= kubik_meta_data(:twitter_card_type) %>' name='twitter:card'>
 <meta content='<%= kubik_meta_data(:twitter_title) %>' name='twitter:title'>

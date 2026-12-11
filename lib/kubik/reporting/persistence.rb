@@ -17,6 +17,14 @@ module Kubik
       end
 
       def read_raw(record)
+        payload = fetch_raw(record)
+        return {} if payload.blank?
+        return {} if stale_payload?(payload).tap { invalidate_stale_record!(record) if _1 }
+
+        payload
+      end
+
+      def fetch_raw(record)
         if record.respond_to?(:kubik_content_checks_report)
           report = record.kubik_content_checks_report
           if report
@@ -39,7 +47,7 @@ module Kubik
       end
 
       def write!(record, payload)
-        data = payload.deep_stringify_keys
+        data = stamp_payload(payload)
 
         if supported?(record)
           report = record.kubik_content_checks_report || record.build_kubik_content_checks_report
@@ -73,6 +81,31 @@ module Kubik
 
         raw = record.public_send(legacy_report_column)
         raw.is_a?(Hash) ? raw : {}
+      end
+
+      def stamp_payload(payload)
+        data = payload.deep_stringify_keys
+        data["checker_version"] = KubikMetatagable.configuration.content_checks_checker_version
+        data["host"] = ContentChecksHost.normalize(
+          data["host"].presence || Runner.resolve_host(nil)
+        )
+        data
+      end
+
+      def stale_payload?(payload)
+        data = payload.deep_stringify_keys
+        version = KubikMetatagable.configuration.content_checks_checker_version.to_i
+        return true if data["checker_version"].to_i < version
+
+        stored_host = ContentChecksHost.normalize(data["host"])
+        current_host = ContentChecksHost.normalize(Runner.resolve_host(nil))
+        stored_host != current_host
+      end
+
+      def invalidate_stale_record!(record)
+        return unless record.respond_to?(:kubik_content_checks_report)
+
+        record.kubik_content_checks_report&.destroy
       end
 
       def sync_html_quality_column(record, payload)

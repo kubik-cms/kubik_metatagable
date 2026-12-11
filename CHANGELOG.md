@@ -9,6 +9,23 @@
 - Index status column: `kubik-reporting-summary--index` no longer wraps; publishing traffic light renders at correct size (indicator `inline-block`).
 - Request-level cache for `Kubik::Reporting::RenderedDocument`.
 
+## [0.5.2] - 2026-12-11
+
+### Added
+
+- `Kubik::CanonicalUrl.for_record` for canonical resolution outside views.
+- `Kubik::Reporting::ContentChecksHost` and `InternalLinkProbe` (route-based internal link checks).
+- `content_checks_checker_version` and `content_checks_internal_route_probe` configuration.
+- Optional `canonical_turbo_sync.js` for Turbo Drive canonical updates.
+
+### Changed
+
+- Meta tags partial: canonical and `og:url` use `kubik_canonical_href` (override or `register_canonical_path`).
+- `insert_kubik_meta_tags` sets `og_url` from `SocialMetaResolver` (not `request.original_url`).
+- SEO canonical linter: green when default canonical URL resolves, even if override is blank.
+- Content-check reports stamp `checker_version` / normalised `host`; stale rows are discarded on read.
+- `Runner.resolve_host` normalises browser-local hostnames for checks.
+
 ## [0.5.1] - 2026-11-06
 
 ## [0.5.0] - 2026-11-04

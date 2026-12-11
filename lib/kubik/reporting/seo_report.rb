@@ -127,6 +127,7 @@ module Kubik
       end
 
       def evaluate_canonical(canonical)
+        canonical = canonical.presence || default_canonical_href
         if canonical.blank?
           linter_result(:canonical, :amber, "Missing canonical link", code: "missing_canonical")
         else
@@ -166,10 +167,16 @@ module Kubik
 
       def evaluate_canonical_from_meta(meta)
         if meta.respond_to?(:canonical_url_override) && meta.canonical_url_override.present?
-          linter_result(:canonical, :green, nil)
-        else
-          linter_result(:canonical, :unknown, "Requires rendered page to verify")
+          return linter_result(:canonical, :green, nil)
         end
+
+        return linter_result(:canonical, :green, nil) if default_canonical_href.present?
+
+        linter_result(:canonical, :unknown, "Requires rendered page to verify")
+      end
+
+      def default_canonical_href
+        Kubik::CanonicalUrl.for_record(@record, base_url: @host)
       end
 
       def evaluate_indexing_from_meta(meta)
